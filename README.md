@@ -3,10 +3,9 @@
 <p align="center">在东京的公寓里，和弥希一起度过平常的一天。</p>
 
 <p align="center">
-  <a href="https://github.com/chocolt18k6/MikiHome/releases"><strong>下载 Windows 版 · 0.2.6</strong></a>　·　
-  <a href="COMPANION.md">陪伴手册</a>　·　
-  <a href="WALK.md">公寓漫游</a>　·　
-  <a href="docs/DEVELOPMENT.md">开发指南</a>
+  <a href="https://github.com/chocolt18k6/MikiHome/releases"><strong>下载 Windows 版 · 0.2.6</strong></a> ·
+  <a href="COMPANION.md">陪伴手册</a> ·
+  <a href="WALK.md">公寓漫游</a>
 </p>
 
 ![傍晚，弥希站在落地窗前，东京塔刚亮起灯](docs/images/tokyo-dusk.jpg)
@@ -62,7 +61,9 @@ npm start
 
 </details>
 
-[画质与帧率](docs/PERFORMANCE.md) · [0.2.6 性能实测](docs/PERFORMANCE-0.2.6.md) · [户型图](docs/images/floor-plan.png) · [像素头像](docs/ICON.md) · [动作复查](docs/MOTION-REVIEW.md) · [内容展望](docs/CONTENT-OUTLOOK.md)
+**参考**　[画质与帧率](docs/PERFORMANCE.md) · [0.2.6 性能实测](docs/PERFORMANCE-0.2.6.md) · [户型图](docs/images/floor-plan.png)
+
+**开发**　[协作指南](docs/DEVELOPMENT.md) · [像素头像](docs/ICON.md) · [动作复查](docs/MOTION-REVIEW.md) · [展望](docs/CONTENT-OUTLOOK.md)
 
 ## 版权与许可
 
