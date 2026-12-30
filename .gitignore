@@ -1,0 +1,15 @@
+# Local captures of earlier demos. Keep the files on disk.
+/*.mp4
+/*.jpg
+/*.png
+/node_modules/
+/dist/
+/.build/
+/reports/
+*.log
+*.blend[0-9]
+.DS_Store
+Thumbs.db
+
+# Optional index of historical captures on the original workstation.
+/PREVIEWS.local.md

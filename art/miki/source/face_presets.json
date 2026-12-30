@@ -1,0 +1,14 @@
+{
+  "Calm": {"weights":{"Blink":0.084,"Smile":-0.072,"Pout":0.51},"gaze":[0.002,-0.006],"camera":[0.006,0.002,-0.008]},
+  "Smile": {"weights":{"JoyBlink":0.146,"Smile":1},"gaze":[-0.009,-0.004],"camera":[0,0,0]},
+  "Quiet": {"weights":{"Blink":0.434,"Smile":-0.126,"Pout":0.235},"gaze":[0.001,-0.013],"camera":[-0.067,0.012,-0.047]},
+  "SoftSmile": {"weights":{"Blink":0.538,"Smile":0.68,"Pout":0.065},"gaze":[-0.022,-0.011],"camera":[0.391,0.02,0.123]},
+  "Cheer": {"weights":{"JoyBlink":1,"Smile":0.65,"A":0.635},"gaze":[0,0],"camera":[-0.048,0.01,-0.042]},
+  "Daydream": {"weights":{"Blink":0.376,"Smile":0.63,"Pout":0.337},"gaze":[-0.007,-0.002],"camera":[0.034,-0.017,-0.036]},
+  "HeartSmile": {"weights":{"JoyBlink":0.202,"Wink.L":0.798,"Smile":0.562,"A":0.718},"gaze":[0.008,-0.008],"camera":[0.051,0.032,-0.046]},
+  "Wink": {"weights":{"Wink.L":1,"Wink.R":0.41,"Smile":0.748,"Pout":0.094},"gaze":[-0.009,0.004],"camera":[0.352,0.041,0.165]},
+  "Starlight": {"weights":{"Wink.R":1,"Wink.L":0.429,"Smile":0.59,"A":0.555,"Pout":0.162},"gaze":[-0.014,-0.011],"camera":[-0.273,-0.028,-0.172]},
+  "Pout": {"weights":{"Pout":1,"Alert":0.61},"gaze":[0,0.004],"camera":[0.077,0.016,0.049]},
+  "Startled": {"weights":{"Alert":0.88,"Gasp":1},"gaze":[0,0.004],"camera":[-0.056,-0.016,-0.026]},
+  "Sly": {"weights":{"Blink":0.527,"Smile":0.812,"A":0.463,"Pout":0.181},"gaze":[0.006,-0.004],"camera":[0.12,0.016,0.043]}
+}

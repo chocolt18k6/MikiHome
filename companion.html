@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>MikiHome</title>
+  <link rel="icon" href="desktop/mark.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/MikiHome.png">
+  <link rel="stylesheet" href="companion.css">
+  <link rel="stylesheet" href="graphics.css">
+</head>
+<body>
+  <svg id="marks" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="living" viewBox="0 0 24 24"><path d="M5 11V8q0-3 3-3h8q3 0 3 3v3M4 17v2m16-2v2M6 14h12v-2a2 2 0 0 1 4 0v3q0 2-2 2H4q-2 0-2-2v-3a2 2 0 0 1 4 0Z"/></symbol>
+    <symbol id="kitchen" viewBox="0 0 24 24"><path d="M3 10h15v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm15 1h1a3 3 0 0 1 0 6h-1M8 7c2-2-2-2 0-5m5 5c2-2-2-2 0-5"/></symbol>
+    <symbol id="studio" viewBox="0 0 24 24"><path d="M16 6q4 0 5 5l1 5q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-5q1-5 5-5ZM8 9v4m-2-2h4m5 1h.4m1.6-2h.4"/></symbol>
+    <symbol id="bed" viewBox="0 0 24 24"><path d="M3 5v14m18 0v-7q0-4-4-4h-6v6m-8 0h18M7 8a2 2 0 1 0 .01 0"/></symbol>
+    <symbol id="hall" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h12v17m-4-8h.4"/></symbol>
+    <symbol id="outside" viewBox="0 0 24 24"><path d="M4 9h16l1 11H3Zm4 0V7a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="private" viewBox="0 0 24 24"><path d="M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12ZM9 15q0 2 2 2.5"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1 0-8 6.5 6.5 0 0 1 12.7 1A3.5 3.5 0 0 1 18 18Z"/></symbol>
+    <symbol id="rain" viewBox="0 0 24 24"><path d="M6 14a3.5 3.5 0 1 1 0-7A6 6 0 0 1 17.7 8a3 3 0 1 1 .3 6ZM8 17l-1 3m5-3-1 3m5-3-1 3"/></symbol>
+    <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.4 7l17.2 10m0-10L3.4 17M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4m10 12-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1"/></symbol>
+    <symbol id="mist" viewBox="0 0 24 24"><path d="M4 7h13M7 12h14M3 17h14"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="follow" viewBox="0 0 24 24"><path d="M12 20C6 16 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-4 8-10 12Z"/></symbol>
+  </svg>
+  <canvas id="scene" tabindex="-1" aria-label="MikiHome 的公寓"></canvas>
+  <div id="dissolve"></div>
+  <div id="loading">
+    <img class="home-icon" src="assets/MikiHome.png" width="96" height="96" alt="">
+    <h1>MikiHome</h1>
+    <p id="message">正在准备房间…</p>
+    <label id="select" hidden>选择 assets/miki 目录<input type="file" webkitdirectory multiple></label>
+  </div>
+  <main id="hud" hidden>
+    <div id="notice" class="frost" role="status" aria-atomic="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-6l-5 3v-3.1a4 4 0 0 1-3-3.9v-5a4 4 0 0 1 4-4Z"/><path d="M8 11h.1m3.8 0h.2m3.8 0h.1" stroke-width="2.3"/></svg>
+      <span></span>
+    </div>
+    <div id="time">
+      <svg id="sky-icon"><use href="#sun"/></svg>
+      <svg id="moon" viewBox="0 0 24 24" hidden><circle cx="12" cy="12" r="9"/><path id="crescent"/></svg>
+      <time id="clock"></time><span id="hold" hidden>Ⅱ</span>
+    </div>
+    <button id="focus-clock" class="frost" aria-label="一起专注" title="一起专注" aria-haspopup="dialog" aria-controls="focus-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g id="focus-icon"><circle cx="12" cy="13.5" r="8.1"/><path d="M9 2h6m-3 0v3m6.5 2.8 1.8-1.7M12 13.5l3-3.4"/></g>
+        <g id="focus-progress"><circle cx="12" cy="12" r="9.3" opacity=".32"/><circle id="focus-arc" cx="12" cy="12" r="9.3" pathLength="100" transform="rotate(-90 12 12)"/></g>
+        <path id="focus-paused" d="M10.2 9.6v4.8m3.6-4.8v4.8"/>
+      </svg>
+      <span id="focus-left">专注</span>
+    </button>
+    <div id="right">
+      <button id="end-sky" class="frost" hidden>结束景观预览</button>
+      <button id="debug-badge" class="frost" title="打开调试设置" hidden>调试</button>
+      <button id="replay" class="frost" aria-keyshortcuts="Space" title="从当前视角重播特写（空格）" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.1 6.6M4 5v6h6"/></svg>重播
+      </button>
+      <button id="resume" class="frost" hidden>结束预览</button>
+      <button id="open" class="frost icon" aria-label="打开设置" title="设置"><svg><use href="#settings"/></svg></button>
+    </div>
+    <nav id="nav" class="frost" aria-label="切换固定机位">
+      <button id="prev" aria-label="上一个机位"><svg><use href="#arrow"/></svg></button>
+      <button id="current" aria-expanded="false" aria-controls="views"><span id="view-title"></span><span class="caret"></span></button>
+      <button id="next" aria-label="下一个机位"><svg><use href="#arrow"/></svg></button>
+    </nav>
+    <div id="free-help" class="frost" hidden>拖动转向 · 滚轮推拉 · WASD 移动 · Q 下降 · E 上升 · R 复位 · F 返回</div>
+    <div id="views" hidden></div>
+    <button id="elsewhere" class="frost icon" hidden><svg><use href="#bed"/></svg><span></span></button>
+  </main>
+  <dialog id="focus-panel" aria-labelledby="focus-title" aria-describedby="focus-note">
+    <header>
+      <h2 id="focus-title">一起专注</h2>
+      <button id="focus-close" aria-label="收起专注面板"><svg><use href="#close"/></svg></button>
+    </header>
+    <form id="focus-ready">
+      <fieldset id="focus-length">
+        <legend>选择专注时长</legend>
+        <label><input type="radio" name="minutes" value="25" checked><span>25 分钟</span></label>
+        <label><input type="radio" name="minutes" value="45"><span>45 分钟</span></label>
+        <label><input type="radio" name="minutes" value="60"><span>60 分钟</span></label>
+      </fieldset>
+    </form>
+    <div id="focus-status" hidden>
+      <time id="focus-remain"></time><span id="focus-phase"></span>
+    </div>
+    <p id="focus-note"></p>
+    <button id="focus-start" form="focus-ready" type="submit">开始专注</button>
+    <div id="focus-active" hidden>
+      <button id="focus-pause">暂停</button><button id="focus-end">结束</button>
+    </div>
+  </dialog>
+  <dialog id="panel" aria-labelledby="heading">
+    <header>
+      <h2 id="heading">设置</h2>
+      <label class="debug-mode">调试模式<input id="debug" type="checkbox" class="switch"></label>
+      <button class="icon" id="dismiss" aria-label="关闭设置" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div id="sections" role="group" aria-label="设置分类">
+      <button data-tab="environment">环境</button>
+      <button data-tab="clips">动作</button>
+      <button data-tab="details">特写</button>
+      <button data-tab="general">常规</button>
+      <button data-tab="daily">穿搭与日常</button>
+    </div>
+    <div class="content">
+      <section id="tools" hidden>
+        <div class="tool-row">
+          <button id="free">自由视角</button>
+          <button id="skip" title="快捷键 N" aria-keyshortcuts="N">跳至动作结束</button>
+        </div>
+        <p id="activity"></p>
+        <p id="upcoming"></p>
+      </section>
+      <section id="conditions">
+        <strong id="today"></strong>
+        <span id="weather"></span>
+      </section>
+      <section id="day-length">
+        <div class="row"><span>一天的长度</span>
+          <div id="duration" role="group" aria-label="一天的长度">
+            <button value="60">60 分钟</button><button value="120">2 小时</button><button value="240">4 小时</button>
+          </div>
+        </div>
+      </section>
+      <section data-pane="environment" hidden>
+        <label class="row">暂停时间<input id="pause" type="checkbox" class="switch"></label>
+        <div class="row"><label for="seek">前往时刻</label><div class="field"><input id="seek" type="time" required><button id="go">前往</button></div></div>
+        <label class="row">天气
+          <select id="sky">
+            <option value="auto">自然变化</option>
+            <option value="sun">晴天</option><option value="cloud">阴天</option><option value="mist">起雾</option>
+            <optgroup label="雨">
+              <option value="lightRain">小雨</option><option value="rain">中雨</option><option value="heavyRain">大雨</option>
+            </optgroup>
+            <optgroup label="雪">
+              <option value="lightSnow">小雪</option><option value="snow">中雪</option><option value="heavySnow">大雪</option>
+            </optgroup>
+          </select>
+        </label>
+        <div class="row" id="window-test">
+          <span>窗外景观</span>
+          <div class="field">
+            <button id="bow-test">雨后彩虹</button>
+            <button id="fire-test">夏夜烟花</button>
+          </div>
+        </div>
+        <p>预览会临时改变天空和光照，日程照常进行。可在右上角结束预览。</p>
+        <label class="row">月相
+          <select id="phase"><option value="auto">随日期变化</option></select>
+        </label>
+        <div class="row">
+          <label for="season">室内布置</label>
+          <div class="field">
+            <select id="season">
+              <option value="auto">随日期变化</option>
+              <optgroup label="节日">
+                <option value="christmas">圣诞节</option><option value="valentine">情人节</option>
+                <option value="birthday">生日 · 4月11日</option>
+                <option value="qixi">七夕</option><option value="lunar">春节</option>
+                <option value="newyear">元旦</option>
+              </optgroup>
+              <optgroup label="四季">
+                <option value="spring">春樱</option><option value="summer">夏风</option>
+                <option value="autumn">秋月</option><option value="winter">冬雪</option>
+              </optgroup>
+            </select>
+            <button id="see-decor" title="近看布置">近看</button>
+          </div>
+        </div>
+        <p id="decor-note">在「特写」中查看客厅、茶几、电视柜、窗饰、壁纸和被套。预览布置不会改变日期和天气。</p>
+        <p>指定月相后，月亮固定在窗外，亮面倾角随时刻变化。晴夜在窗边榻看得最清楚。</p>
+        <p>退出调试后，时间从当前时刻继续，天气、月相与布置恢复自然变化。</p>
+      </section>
+      <section data-pane="general">
+        <h3>画面</h3>
+        <label class="row">画质<select id="quality-profile"></select></label>
+        <label class="row">帧率上限<select id="frame-rate"></select></label>
+        <p id="graphics-note"></p>
+        <label class="row" id="monitor-set" hidden>性能监测 <kbd>F3</kbd>
+          <input type="checkbox" class="switch" id="frame-monitor" aria-keyshortcuts="F3">
+        </label>
+        <label class="row" id="camera-set" hidden>固定机位
+          <select id="angles"><option value="original">原有 15 个</option><option value="daily">日常 6 个</option></select>
+        </label>
+        <label class="row" id="cloth-set" hidden>裙摆与飘带 <kbd>B</kbd>
+          <select id="cloth-mode" aria-keyshortcuts="B"><option value="physics">布料物理</option><option value="original">原版</option></select>
+        </label>
+        <p id="cloth-note" hidden>对照裙摆时会临时换回经典裙装。</p>
+        <label class="row">随她切换固定机位<input id="follow-mode" type="checkbox" class="switch"></label>
+        <label class="row">安静时显示时钟<input id="show-clock" type="checkbox" class="switch"></label>
+        <button class="row" id="fullscreen"><span>进入全屏</span><svg><use href="#full"/></svg></button>
+        <p id="look-hint">固定机位可以拖动转向，按住 Shift 配合方向键微调。双击画面或按 R 回正。</p>
+        <p id="instructions" hidden>按 F 切换固定和自由视角。自由视角下可拖动转向，右键拖动平移，滚轮推拉。WASD 移动，Q 下降，E 上升，Shift 加速，R 复位。触屏可双指平移或捏合推拉。</p>
+      </section>
+      <section id="sound" data-pane="general" aria-label="声音">
+        <div class="row">
+          <label for="audio-enabled">声音 <kbd>M</kbd></label>
+          <input id="audio-enabled" type="checkbox" class="switch" aria-label="开启声音" aria-keyshortcuts="M">
+        </div>
+        <div class="row volume-row">
+          <label for="volume">音量</label>
+          <input id="volume" type="range" min="0" max="100" step="1" value="24">
+          <output for="volume" id="volume-value">24%</output>
+        </div>
+        <div id="sound-groups" role="group" aria-label="选择想听的声音">
+          <button data-sound="ambience" title="房间、窗外和天气">环境声</button>
+          <button data-sound="actions" title="脚步、翻页、按键等">动作声</button>
+          <button data-sound="voice">轻笑、哈欠与轻叹</button>
+        </div>
+        <p id="audio-note" role="status" hidden></p>
+      </section>
+      <section id="closet" data-pane="daily" hidden>
+        <div class="chapter"><h3>穿搭</h3><span id="current-look"></span></div>
+        <label class="row">衣服
+          <select id="outfit">
+            <option value="auto">随作息变化</option>
+            <option value="classic">经典裙装</option><option value="lounge">居家套装</option>
+            <option value="winter">冬日针织</option><option value="pajamas">星月睡衣</option>
+            <optgroup label="外出">
+              <option value="marine">海风 · 水手衫</option><option value="petal">春庭 · 花边开衫</option>
+              <option value="trench">秋光 · 灯芯绒夹克</option><option value="duffle">初雪 · 牛角扣大衣</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="row">发型
+          <select id="hair">
+            <option value="auto">随衣服搭配</option><option value="classic">经典发辫</option>
+            <option value="bun">挽发与发夹</option><option value="loose">肩前麻花辫</option>
+          </select>
+        </label>
+        <p id="dress-note">自动穿搭以经典裙装为主。偶尔出门时，她会根据气温换上外出服。</p>
+        <div id="fitting" hidden>
+          <p>试穿只在调试时生效。选一段穿搭特写，也可以搭配「动作」里的任意姿势。</p>
+          <div id="looks" class="cuts" role="group" aria-label="穿搭特写"></div>
+        </div>
+      </section>
+      <section id="shared" data-pane="daily" hidden>
+        <label class="row">小互动
+          <select id="frequency">
+            <option value="off">关闭</option><option value="rare">偶尔</option><option value="normal">稍多一些</option>
+          </select>
+        </label>
+        <p id="frequency-note">她会在空闲时抬眼、挥手，或在对面多放一杯热饮。无需回应。</p>
+      </section>
+      <section id="kept" data-pane="daily" hidden>
+        <div class="chapter"><h3>生活记录</h3><span id="season-name"></span></div>
+        <dl>
+          <dt>在读</dt><dd id="saved-book"></dd>
+          <dt>追番</dt><dd id="saved-show"></dd>
+          <dt>游戏最高分</dt><dd id="saved-game"></dd>
+          <dt>窗边留影</dt><dd id="saved-photo"></dd>
+          <dt>出门带回</dt><dd id="saved-outings"></dd>
+        </dl>
+        <button id="open-outings" class="album-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 2 6l3 15 12-2"/><rect x="7" y="3" width="14" height="14" rx="1.5"/><path d="m8 13 4-4 3 3 2-2 3 3M17 6.5h.1"/></svg>
+          <span>拍立得相册</span><small id="last-outing"></small><svg><use href="#arrow"/></svg>
+        </button>
+        <p id="kept-note"></p>
+        <div id="archive" hidden>
+          <div class="field">
+            <button id="export-record">导出存档</button>
+            <button id="import-record">导入存档</button>
+            <button id="restore-record" hidden>撤回导入</button>
+          </div>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <p id="archive-status" role="status"></p>
+          <div class="field" id="confirm-record" hidden>
+            <button id="cancel-import">取消</button>
+            <button id="confirm-import">替换并重新进入</button>
+          </div>
+        </div>
+        <details id="forget">
+          <summary>清除生活记录</summary>
+          <p>将清除本机的书签、动画进度、最高分、窗景、外出照片、冰箱贴、屋内物品和导入前的备份，重新安排当日活动。穿搭、声音和其他设置会保留。</p>
+          <div><button id="keep">取消</button><button id="erase">清除并重新进入</button></div>
+        </details>
+      </section>
+      <section data-pane="clips" hidden>
+        <label class="row">从走近开始<input id="approach" type="checkbox" class="switch"></label>
+        <p>轻点动作即可预览。「结束预览」回到当前日程，「跳至动作结束」或快捷键 N 直接进入下一项日程。</p>
+        <div class="samples">
+          <label for="dish">餐食</label><select id="dish"><option value="">随用餐时段</option></select><button id="try-dish">特写</button>
+          <label for="programme">电视</label><select id="programme"><option value="">轮播节目</option></select><button id="try-tv">试看</button>
+          <label for="poster">海报</label><select id="poster"><option value="">随她挑选</option><option value="landscape">换回风景画</option></select><button id="try-poster">换画</button>
+        </div>
+        <p>选好餐食后，可以到「特写」里点「打开冰箱」，看看她为这顿饭准备的食材。</p>
+        <div class="samples">
+          <label for="destination">外出</label><select id="destination"><option value="">随她决定</option></select><button id="out-test">出门</button>
+        </div>
+        <label class="row" id="portrait-mode">入镜
+          <select id="trip-pose">
+            <option value="">随她决定</option>
+            <option value="view">只拍风景</option>
+            <option value="selfie">随机自拍</option>
+            <option value="help">随机请路人帮拍</option>
+          </select>
+        </label>
+        <div id="trip-tests" class="cuts">
+          <button id="test-board" value="travelBoard">看拍立得</button>
+          <button id="test-pins" value="travelMagnets">看冰箱贴</button>
+          <button id="test-album">翻样片</button>
+        </div>
+        <p id="trip-hint">选好地点后可以试「出门」或在「打理房间」里看拆包。日常短途不拍照。「翻样片」展示 50 个地点，退出调试后恢复日常收藏。</p>
+        <div id="catalog"></div>
+      </section>
+      <section data-pane="details" hidden>
+        <h3>特写预览</h3>
+        <p>选择一段，靠近看看她的表情和小动作。拖动或推拉镜头后，点「重播」或按空格，可以从新角度再看一遍。</p>
+        <div id="moments" class="cuts" role="group" aria-label="特写预览"></div>
+        <p>片段结束后她会继续手头的事。点「结束预览」回到日程，按 R 可复位镜头。</p>
+      </section>
+      <p id="source"></p>
+      <footer>天气资料来自 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> 与 <a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener noreferrer">日本气象厅</a>。<br>模拟天气参考东京 1991–2020 年的<a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?block_no=47662&amp;prec_no=44" target="_blank" rel="noopener noreferrer">逐月气候统计</a>。</footer>
+    </div>
+  </dialog>
+  <dialog id="outings" aria-label="拍立得相册">
+    <div class="print-frame">
+      <div class="image-well">
+        <canvas id="trip-image" role="img" aria-label="外出照片" hidden></canvas>
+        <div id="album-blank">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="m14 11-9 2 6 38 29-5-1-4"/>
+            <rect x="17" y="5" width="32" height="35" rx="2"/><path d="M22 10h22v21H22zM22 26l6-6 7 5 4-3 5 5"/><circle cx="38" cy="16" r="2"/></svg>
+          <p>等她下次出门</p><small>她会把照片贴到游戏房的展示板上。</small>
+        </div>
+        <span id="trip-pending" hidden>相片显影中…</span>
+        <button class="icon" id="album-close" aria-label="合上相册" autofocus><svg><use href="#close"/></svg></button>
+        <span id="album-preview" hidden>调试样片</span>
+      </div>
+      <div class="print-copy" id="print-copy">
+        <div class="print-heading">
+          <span id="trip-area"></span><time id="trip-date"></time>
+        </div>
+        <div class="place-picker">
+          <select id="trip-places" aria-label="按地点和日期翻看"></select>
+          <h2 id="trip-place"></h2><span class="caret"></span>
+        </div>
+        <p id="trip-note"></p>
+        <button id="trip-favorite" hidden>
+          <canvas width="96" height="96" id="pin-icon" aria-hidden="true"></canvas>
+          <span><span id="pin-name"></span><span id="pin-action"></span></span>
+        </button>
+        <div id="turn-print" aria-label="翻相册">
+          <button id="older-print" aria-label="上一张" class="icon" aria-keyshortcuts="ArrowLeft"><svg><use href="#arrow"/></svg></button>
+          <span id="trip-count" role="status"></span>
+          <button id="newer-print" aria-label="下一张" class="icon" aria-keyshortcuts="ArrowRight"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <!-- scripts -->
+  <script src="src/core/geometry.js"></script>
+  <script src="src/core/pacing.js"></script>
+  <script src="src/platform/visibility.js"></script>
+  <script src="src/apartment/form.js"></script>
+  <script src="src/apartment/fittings.js"></script>
+  <script src="src/apartment/garden.js"></script>
+  <script src="src/apartment/workstation.js"></script>
+  <script src="src/apartment/game-room.js"></script>
+  <script src="src/apartment/apartment.js"></script>
+  <script src="src/environment/buildings.js"></script>
+  <script src="src/environment/district.js"></script>
+  <script src="src/environment/city-detail.js"></script>
+  <script src="src/environment/minato.js"></script>
+  <script src="src/environment/transit.js"></script>
+  <script src="src/environment/daylight.js"></script>
+  <script src="src/environment/climate.js"></script>
+  <script src="src/environment/home-sky-events.js"></script>
+  <script src="src/environment/home-fireworks.js"></script>
+  <script src="src/environment/window-weather.js"></script>
+  <script src="src/environment/precipitation.js"></script>
+  <script src="src/character/interaction/home-contact.js"></script>
+  <script src="src/rendering/skyline.js"></script>
+  <script src="src/rendering/light.js"></script>
+  <script src="src/rendering/room-visibility.js"></script>
+  <script src="src/rendering/render-path.js"></script>
+  <script src="src/rendering/renderer.js"></script>
+  <script src="src/rendering/frame-meter.js"></script>
+  <script src="src/ui/graphics.js"></script>
+  <script src="src/character/animation/gait.js"></script>
+  <script src="src/character/animation/rig-space.js"></script>
+  <script src="src/character/interaction/satchel.js"></script>
+  <script src="src/character/cloth/cloth-pattern.js"></script>
+  <script src="src/character/cloth/cloth-form.js"></script>
+  <script src="src/character/cloth/cloth.js"></script>
+  <script src="src/character/cloth/cloth-textile.js"></script>
+  <script src="content/coats.js"></script>
+  <script src="src/character/wardrobe/home-wardrobe.js"></script>
+  <script src="src/character/wardrobe/home-wardrobe-hair.js"></script>
+  <script src="src/character/wardrobe/home-outerwear.js"></script>
+  <script src="src/character/miki.js"></script>
+  <script src="src/activities/arcade.js"></script>
+  <script src="src/activities/walk.js"></script>
+  <script src="src/life/home-visits.js"></script>
+  <script src="content/activities.js"></script>
+  <script src="content/departures.js"></script>
+  <script src="src/apartment/routes.js"></script>
+  <script src="src/life/routine.js"></script>
+  <script src="src/life/calendar.js"></script>
+  <script src="src/activities/action-cues.js"></script>
+  <script src="src/character/animation/home-moments.js"></script>
+  <script src="src/platform/home-state.js"></script>
+  <script src="src/life/home-dressing.js"></script>
+  <script src="src/life/home-life.js"></script>
+  <script src="src/activities/tv/home-tv.js"></script>
+  <script src="src/activities/tv/home-lantern.js"></script>
+  <script src="src/activities/tv/home-orbit.js"></script>
+  <script src="src/activities/tv/tv-cels.js"></script>
+  <script src="src/activities/tv/tv-quintet.js"></script>
+  <script src="src/activities/tv/tv-pond.js"></script>
+  <script src="src/activities/tv/tv-azure.js"></script>
+  <script src="src/activities/tv/tv-rink.js"></script>
+  <script src="src/activities/tv/tv-crossing.js"></script>
+  <script src="src/activities/tv/tv-wool.js"></script>
+  <script src="src/activities/tv/tv-rewind.js"></script>
+  <script src="content/meals.js"></script>
+  <script src="src/activities/home-kitchen.js"></script>
+  <script src="src/activities/home-pantry.js"></script>
+  <script src="src/activities/home-comfort.js"></script>
+  <script src="src/activities/home-drinks.js"></script>
+  <script src="src/activities/home-snacks.js"></script>
+  <script src="content/posters.js"></script>
+  <script src="src/artwork/print.js"></script>
+  <script src="src/artwork/figures.js"></script>
+  <script src="src/artwork/seasonal.js"></script>
+  <script src="src/artwork/after-dark.js"></script>
+  <script src="src/artwork/wind.js"></script>
+  <script src="src/artwork/celestial.js"></script>
+  <script src="src/apartment/wall-gallery.js"></script>
+  <script src="src/life/home-continuity.js"></script>
+  <script src="src/apartment/home-continuity-items.js"></script>
+  <script src="content/chores.js"></script>
+  <script src="src/life/home-housework.js"></script>
+  <script src="src/activities/home-tidy-rig.js"></script>
+  <script src="src/activities/home-tidy-items.js"></script>
+  <script src="src/activities/home-phone.js"></script>
+  <script src="src/activities/home-items.js"></script>
+  <script src="src/activities/home-study.js"></script>
+  <script src="src/life/home-focus.js"></script>
+  <script src="src/activities/home-laptop.js"></script>
+  <script src="src/character/interaction/home-hands.js"></script>
+  <script src="src/character/interaction/home-reading.js"></script>
+  <script src="src/character/interaction/home-soda.js"></script>
+  <script src="src/character/interaction/home-touch.js"></script>
+  <script src="src/character/interaction/home-wrists.js"></script>
+  <script src="src/character/animation/home-rig.js"></script>
+  <script src="src/ui/home-views.js"></script>
+  <script src="content/home-festivals.js"></script>
+  <script src="src/apartment/home-festival-room.js"></script>
+  <script src="src/apartment/home-festival-table.js"></script>
+  <script src="src/apartment/home-festival-art.js"></script>
+  <script src="src/memories/home-memories.js"></script>
+  <script src="src/memories/home-memories-decor.js"></script>
+  <script src="src/memories/home-memories-wallpaper.js"></script>
+  <script src="src/memories/home-snapshot.js"></script>
+  <script src="content/destinations.js"></script>
+  <script src="src/memories/home-outings.js"></script>
+  <script src="src/memories/home-returns.js"></script>
+  <script src="src/memories/home-return-items.js"></script>
+  <script src="src/memories/travel-poses.js"></script>
+  <script src="src/memories/travel-portraits.js"></script>
+  <script src="src/memories/travel-camera.js"></script>
+  <script src="src/memories/locations/travel-scenes.js"></script>
+  <script src="src/memories/locations/travel-city.js"></script>
+  <script src="src/memories/locations/travel-parks.js"></script>
+  <script src="src/memories/locations/travel-venues.js"></script>
+  <script src="src/memories/locations/travel-coast.js"></script>
+  <script src="src/memories/locations/travel-streets.js"></script>
+  <script src="src/memories/locations/travel-gardens.js"></script>
+  <script src="src/memories/locations/travel-events.js"></script>
+  <script src="src/memories/locations/travel-dayoff.js"></script>
+  <script src="src/memories/locations/travel-excursions.js"></script>
+  <script src="src/memories/travel-magnets.js"></script>
+  <script src="src/memories/travel-album.js"></script>
+  <script src="src/ui/home-album.js"></script>
+  <script src="src/ui/free-camera.js"></script>
+  <script src="src/ui/home-hud.js"></script>
+  <script src="src/audio/home-cues.js"></script>
+  <script src="src/audio/home-mix.js"></script>
+  <script src="src/audio/home-audio.js"></script>
+  <script src="src/platform/launch.js"></script>
+  <script src="src/platform/archive.js"></script>
+  <script src="src/ui/archive-panel.js"></script>
+  <script src="src/life/companion-runtime.js"></script>
+  <script src="companion.js"></script>
+  <!-- end scripts -->
+</body>
+</html>

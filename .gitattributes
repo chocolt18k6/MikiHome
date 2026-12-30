@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.ico binary
+# The original model, shaders and rig are byte-for-byte snapshots.
+assets/miki/** -text -whitespace
+art/miki/** -text -whitespace
+art/miki/Miki.glb filter=lfs diff=lfs merge=lfs -text
+art/miki/Miki.blend filter=lfs diff=lfs merge=lfs -text
+art/miki/Miki-LOD1.glb filter=lfs diff=lfs merge=lfs -text

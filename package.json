@@ -1,0 +1,36 @@
+{
+  "name": "mikihome",
+  "version": "0.2.6",
+  "license": "SEE LICENSE IN LICENSE-MikiHome.md",
+  "private": true,
+  "description": "MikiHome · 日常陪伴与公寓漫游",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "start": "node serve.cjs --companion --open",
+    "walk": "node serve.cjs --open",
+    "test": "node tools/test.cjs",
+    "test:assets": "node tools/assets.cjs",
+    "test:visual": "node tools/visual.cjs",
+    "review:motion": "node tools/review.cjs",
+    "review:tv": "node tools/review-tv.cjs",
+    "sync": "node tools/entries.cjs --write",
+    "build:win": "node tools/build-win.cjs",
+    "bundle": "node tools/distribute.cjs",
+    "test:win": "node tools/check-win.cjs",
+    "test:transfer": "node tools/transfer.cjs",
+    "bench:win": "node tools/benchmark.cjs",
+    "soak:win": "node tools/soak.cjs",
+    "desktop": "electron .",
+    "icon": "node tools/icon.cjs"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1"
+  },
+  "productName": "MikiHome"
+}

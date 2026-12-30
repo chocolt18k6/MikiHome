@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>MikiHome · 公寓漫游</title>
+  <link rel="icon" href="desktop/mark.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="assets/MikiHome.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="graphics.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="可探索的高层公寓"></canvas>
+  <div id="hud" hidden>
+    <header>
+      <div id="overview">
+        <div id="location">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path id="twilight" d="M2 22h28M7 26h18M5 18h22M9 18a7 7 0 0 1 14 0M16 4v3M4 8l3 3M28 8l-3 3"/>
+            <path id="sun" d="M23 16a7 7 0 1 1-14 0 7 7 0 0 1 14 0M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2"/>
+            <path id="moon" d="M25.5 21A12 12 0 0 1 12 4a12.5 12.5 0 1 0 13.5 17ZM22 4v7m-3.5-3.5h7M28 13v3m-1.5-1.5h3"/>
+          </svg>
+          <strong id="roomName">客厅</strong>
+        </div>
+        <div id="clock">
+          <button id="timePicker" title="调整时间" aria-expanded="false" aria-controls="dayPanel">
+            <time id="time">17:50</time>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <button id="pauseTime" title="暂停时间 (P)" aria-label="暂停时间" aria-keyshortcuts="P">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path id="pauseIcon" d="M5 4h3.6v12H5zm6.4 0H15v12h-3.6z"/></svg>
+          </button>
+          <section id="dayPanel" aria-label="调整时间" hidden>
+            <div><label for="dayRange">公寓时间</label><span id="timeState">时间流动中</span></div>
+            <input type="range" id="dayRange" min="0" max="1439" step="1" value="1070">
+            <div id="presets">
+              <button data-minute="330">清晨</button>
+              <button data-minute="720">正午</button>
+              <button data-minute="1100">黄昏</button>
+              <button data-minute="1320">夜晚</button>
+            </div>
+            <div id="dayLength" role="group" aria-labelledby="lengthLabel">
+              <span id="lengthLabel">一天时长</span>
+              <button data-duration="12" aria-pressed="true">12 分钟</button>
+              <button data-duration="30" aria-pressed="false">30 分钟</button>
+              <button data-duration="60" aria-pressed="false">60 分钟</button>
+            </div>
+            <label class="graphics-setting">画质<select id="quality-profile"></select></label>
+            <label class="graphics-setting">帧率上限<select id="frame-rate"></select></label>
+            <label class="graphics-setting">性能监测 · F3
+              <input type="checkbox" id="frame-monitor" aria-keyshortcuts="F3">
+            </label>
+          </section>
+        </div>
+      </div>
+      <nav aria-label="场景控制">
+        <button id="map" title="户型图 (M)" aria-label="户型图">
+          <svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>
+        </button>
+        <div id="viewTools">
+          <button id="camera" title="切换视角 (V)" aria-label="切换视角" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button id="modePicker" aria-label="镜头遮挡设置" aria-controls="viewModes" aria-expanded="false" aria-keyshortcuts="C">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <section id="viewModes" aria-label="镜头遮挡设置" hidden>
+            <div>视线被挡时 <kbd>C</kbd></div>
+            <button data-mode="fade" aria-pressed="true">墙壁半透明</button>
+            <button data-mode="auto" aria-pressed="false">自动切换第一人称</button>
+          </section>
+          <span id="viewNote" role="status" hidden></span>
+        </div>
+        <button id="full" title="全屏 (F)" aria-label="全屏">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+      </nav>
+    </header>
+    <footer id="tips">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+      <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> 拖动环视 · 滚轮缩放</span>
+      <span><kbd>R</kbd> 复位</span>
+    </footer>
+    <div id="actions" aria-label="家具互动">
+      <button id="rest" aria-keyshortcuts="Q" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6m0 10h20v3M3 13h19v3m-12-3V8h8a4 4 0 0 1 4 4v1"/><circle cx="6" cy="10" r="2"/></svg>
+        <span>躺下</span><kbd>Q</kbd>
+      </button>
+      <button id="sofa" aria-keyshortcuts="E" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8M5 13h14a1 1 0 0 1 1 1v2H4v-2a1 1 0 0 1 1-1Zm1 3-1 5m13-5 1 5"/></svg>
+        <span aria-live="polite">坐下</span><kbd>E</kbd>
+      </button>
+    </div>
+    <div id="stick" aria-label="移动摇杆"><i></i></div>
+  </div>
+  <dialog id="plan" aria-labelledby="planTitle">
+    <button id="close" aria-label="关闭">×</button>
+    <h1 id="planTitle">公寓户型图 <b>2LDK</b></h1>
+    <div id="blueprint"><canvas id="mapCanvas" width="840" height="732"></canvas></div>
+    <p>点选房间前往 &nbsp; · &nbsp; <span id="now"></span></p>
+  </dialog>
+  <div id="loading">
+    <div><img class="home-icon" src="assets/MikiHome.png" width="96" height="96" alt="">
+      <h1>MikiHome <small>公寓漫游</small></h1>
+      <p id="message">正在准备房间和角色…</p>
+      <label hidden id="select">选取 assets/miki 文件夹<input type="file" webkitdirectory multiple hidden></label>
+    </div>
+  </div>
+  <!-- scripts -->
+  <script src="src/core/geometry.js"></script>
+  <script src="src/core/pacing.js"></script>
+  <script src="src/platform/visibility.js"></script>
+  <script src="src/apartment/form.js"></script>
+  <script src="src/apartment/fittings.js"></script>
+  <script src="src/apartment/garden.js"></script>
+  <script src="src/apartment/workstation.js"></script>
+  <script src="src/apartment/game-room.js"></script>
+  <script src="src/apartment/apartment.js"></script>
+  <script src="src/environment/buildings.js"></script>
+  <script src="src/environment/district.js"></script>
+  <script src="src/environment/city-detail.js"></script>
+  <script src="src/environment/minato.js"></script>
+  <script src="src/environment/transit.js"></script>
+  <script src="src/environment/daylight.js"></script>
+  <script src="src/rendering/skyline.js"></script>
+  <script src="src/rendering/light.js"></script>
+  <script src="src/rendering/room-visibility.js"></script>
+  <script src="src/rendering/render-path.js"></script>
+  <script src="src/rendering/renderer.js"></script>
+  <script src="src/rendering/frame-meter.js"></script>
+  <script src="src/ui/graphics.js"></script>
+  <script src="src/character/animation/gait.js"></script>
+  <script src="src/character/animation/rig-space.js"></script>
+  <script src="src/character/interaction/satchel.js"></script>
+  <script src="src/character/cloth/cloth-pattern.js"></script>
+  <script src="src/character/cloth/cloth-form.js"></script>
+  <script src="src/character/cloth/cloth.js"></script>
+  <script src="src/character/cloth/cloth-textile.js"></script>
+  <script src="src/character/miki.js"></script>
+  <script src="src/activities/arcade.js"></script>
+  <script src="src/activities/walk.js"></script>
+  <script src="src/platform/launch.js"></script>
+  <script src="app.js"></script>
+  <!-- end scripts -->
+</body>
+</html>
