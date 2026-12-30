@@ -1,185 +1,69 @@
-# MikiHome · 日常陪伴与公寓漫游
+<h1 align="center"><img src="assets/MikiHome.png" alt="" width="50" align="center"> MikiHome</h1>
 
-[MikiHome 手册](COMPANION.md) · [开发与协作](docs/DEVELOPMENT.md) · [动作复查](docs/MOTION-REVIEW.md) · [像素头像](docs/ICON.md) · [性能监测](docs/PERFORMANCE.md) · [内容展望](docs/CONTENT-OUTLOOK.md) · [版权声明与素材来源](NOTICE.md)
+<p align="center">在东京的公寓里，和弥希一起度过平常的一天。</p>
 
-MikiHome 是非官方同人作品。项目原创代码仅允许非商业使用、修改和再分发。具体条件见[非商业代码许可证](LICENSE-MikiHome.md)。角色、模型等素材不在代码许可范围内。
+<p align="center">
+  <a href="https://github.com/chocolt18k6/MikiHome/releases"><strong>下载 Windows 版 · 0.2.6</strong></a>　·　
+  <a href="COMPANION.md">陪伴手册</a>　·　
+  <a href="WALK.md">公寓漫游</a>　·　
+  <a href="docs/DEVELOPMENT.md">开发指南</a>
+</p>
 
-![她在游戏房的窗边喝茶](docs/images/window-tea.png)
+![傍晚，弥希站在落地窗前，东京塔刚亮起灯](docs/images/tokyo-dusk.jpg)
 
-开发版 **0.2.6** 减少了墙后家具和窗外不可见反射的重复绘制。希望沿用 0.2.5 的「高」画质时，请选「最高」。原有的高画质设置会自动对应到这一档。详见[优化前后实测](docs/PERFORMANCE-0.2.6.md)。
+MikiHome 是一款可以放在副屏上的 3D 桌面陪伴应用。你看书、工作或休息时，弥希会按自己的日程做饭、打游戏、出门，偶尔也会捧着茶，在窗边听雨。
 
-「专注」在主画面右上角。她动身去别的房间前会留一句话。手机的外壳、镜头和聊天界面也换了新设计。日常和调试的固定机位都可以拖动转向。
+她记得上次读到哪一页。出门回来，游戏房的照片板上也许会多一张拍立得。
 
-[查看三餐与节目单](COMPANION.md#三餐和晚间放映) · [复查动作](docs/MOTION-REVIEW.md) · [客厅换画和电脑聊天](COMPANION.md#电脑和客厅海报) · [浏览十二张海报](docs/images/mikihome-posters.jpg)
+## 第一次打开
 
-## 如何开始
+1. 到 [Releases](https://github.com/chocolt18k6/MikiHome/releases) 下载 **`MikiHome-0.2.6-win32-x64.zip`**，将整个文件夹解压到本地。
+2. 双击 **`MikiHome.exe`** 进入日常陪伴。想自己走走，双击同目录的 **`Walk.cmd`**。
+3. 按 **S** 打开陪伴设置。放在副屏时，可以先把帧率设为 **30 FPS**。按 **M** 静音，**F11** 切换全屏。
 
-| 版本 | MikiHome | 公寓漫游 |
-| --- | --- | --- |
-| Windows x64 测试包 | 解压完整目录，运行 **MikiHome.exe** | 双击 **Walk.cmd** |
-| 浏览器开发版 | 项目根目录双击 **companion.cmd** | 双击 **start.cmd** |
+Windows x64 测试版尚未签名，需要支持 WebGL 2 的图形环境。可离线运行，无需安装 Node.js。联网时应用查询东京的天气，生活记录保存在本机。
 
-桌面端可以完全离线使用。首次从浏览器迁移时，先在原来使用的页面按 **S**，在「穿搭与日常 → 生活记录」导出存档。再在桌面版同一处导入，确认后会重新进入。两边独立保存。参见[桌面说明](desktop/README.md)。
+## 留一段时间给彼此
 
-按 **S** 打开 MikiHome 的设置，在「常规 → 画面」选择画质与帧率上限。漫游入口可以点左上角的时钟。两种模式中按 **F3** 都可以查看帧率与耗时。
+<p align="center">
+  <img src="docs/images/table-work.jpg" width="49%" alt="弥希坐在餐桌前用笔记本电脑">
+  <img src="docs/images/rainy-afternoon.jpg" width="49%" alt="下雨的午后，弥希在游戏房窗边喝茶">
+</p>
 
-源码根目录就是本项目目录，包含 [轻量 GLB](assets/miki/Miki-LOD2.glb)、[标准 GLB](art/miki/Miki-LOD1.glb)、[高清 GLB](art/miki/Miki.glb) 与 [Blender 编辑工程](art/miki/Miki.blend)。浏览器启动器使用 Node.js。手册所用的实机图和户型图保存在 docs/images。开发期间的对比录屏与其余历史截图仅在原工作区保留，可通过 PREVIEWS.local.md 打开。
+**一起专注**　点右上角的「专注」，选 25、45 或 60 分钟。倒计时按现实时间立即开始。她如果在睡觉或外出，会等醒来或回家后再坐到餐桌前。[专注如何计时](COMPANION.md#一起专注)
 
-## 日常陪伴
+**换个位置看窗外**　用左右方向键切换六个机位，拖动画面环视，按 **R** 回正。公寓里的一天可以是现实中的 60 分钟、2 小时或 4 小时。雨停后偶尔会有彩虹，夏夜也可能看见烟花。[天气与月相](COMPANION.md#天气和月相)
 
-双击 [companion.cmd](companion.cmd) 即可让她按自己的日程生活。日常使用[六个固定机位](docs/images/companion-views.jpg)，拖动画面调整视角，双击或按 R 回正。支持东京天气和月相，可选一天 60 分钟、2 小时或 4 小时。轻点画面即可听到轻微的环境声与动作声，按 **M** 静音。开启调试模式会进入自由视角，按 F 切回调试用的 15 个固定机位。点击「调试」调节时刻、天气、月相及动作。详见[MikiHome 手册](COMPANION.md)。
+**看看她带回了什么**　有些日子她只是出去买菜，有些日子会去东京和周边的景点。点击照片板或冰箱贴，可以放大查看她带回的风景、自拍和纪念品。[50 个目的地](COMPANION.md#出门带回的拍立得)
 
-**[一起专注](COMPANION.md#一起专注)** · [打理房间](COMPANION.md#打理房间) · [雨后彩虹与夏夜烟花](COMPANION.md#雨后彩虹与夏夜烟花)
+**自己逛一圈**　在漫游模式中用 **WASD** 行走，靠近座位按 **E** 坐下，在床边或窗边榻上按 **Q** 躺下。坐到游戏椅上试试 **Q**，电脑里还藏着一个像素小游戏。[漫游操作表](WALK.md#操作)
 
-点主画面右上角的「专注」，选择 25、45 或 60 分钟，点「开始专注」。按现实时间立即倒计时。她如果正在睡觉或出门，会等睡醒、回家以后再来陪你。等她坐稳，房间按现实速度走，结束后恢复原来的日长。点右上角的倒计时可以暂停、继续或结束。
+<details>
+<summary><strong>从网页版迁移，或在更新前备份存档</strong></summary>
 
-**[出门带回的拍立得](COMPANION.md#出门带回的拍立得)**
+在原来的入口按 **S**，进入「穿搭与日常 → 生活记录」导出 JSON。打开新版，在同一处选择「导入存档」，预览无误后确认。浏览器和桌面版分别保存，画质与窗口设置不会随存档迁移。[生活记录说明](COMPANION.md#生活记录)
 
-右下角会显示她的去向。大约七成出门是在附近散步或办事，其余行程会留出两到四个半游戏小时去特别的地方，带回两张风景照，有时还会自拍或请路人帮忙。回来后她会拆包，下一顿早餐或屋里的摆设也可能有变化。照片里保留出门时的衣服和发型。点游戏房展示板或冰箱贴可以放大看，按 **S**，进入「穿搭与日常 → 生活记录 → 拍立得相册」可以翻看旧照片、固定喜欢的冰箱贴。
+</details>
 
-想直接看她入镜，按 **S** 开启「调试模式」，再点右上角「调试 → 动作」。在「外出」选地点，在「入镜」选姿势，然后点「翻样片」。样片跟随当前试穿，不写入日常收藏。
+<details>
+<summary><strong>从源码运行</strong></summary>
 
-**[穿搭与日常](COMPANION.md#穿搭与日常)**
+使用 Node.js 22.14 或更高版本。通过 Git 克隆前先安装 Git LFS。也可以从 Releases 下载带有可编辑模型的 `MikiHome-0.2.6-source.zip`，解压后直接在项目根目录执行 `npm start`。
 
-**[节日布置](COMPANION.md#节日布置)**
-
-MikiHome 会在圣诞节、情人节、4 月 11 日生日、七夕和春节自动换上节日布置。需要提前看时，按 **S** 开启调试模式，再点「调试 → 环境 → 室内布置」，选择节日后点「近看」。
-
-在 MikiHome 里按 **S**，选择「穿搭与日常」。可以自动或手动搭配八套衣服与三种发型，调整小互动的频率，并查看书签、电视进度、最高分和窗边留影。桌上的茶、合上的书和其他物品会留下使用痕迹。记录保存在当前浏览器的同一地址下，建议用 [companion.cmd](companion.cmd) 进入。启动器会尝试复用已打开的MikiHome服务。调试预览不会覆盖日常进度。
-
-## 公寓漫游
-
-这是一个 HTML / WebGL 2 室内漫游原型。客厅、主卧和游戏房沿外窗布置。游戏房的窗边长榻可以靠坐、看东京塔，也可以躺下休息。玄关连接内走廊、独立厕所和带洗衣机的洗面更衣室。浴室从洗面室进入。转角落地窗可看到东京塔、日落和逐渐亮起的城市灯光。
-
-![客厅视角](docs/images/preview.jpg)
-
-[查看户型图](docs/images/floor-plan.png) · [游戏房全景](docs/images/game-room.png) · [雨夜窗景与性能监测](docs/PERFORMANCE.md)
-
-## 打开
-
-Windows 下双击 [start.cmd](start.cmd)。有 Node.js 时，启动器在 127.0.0.1 开一个临时端口并打开浏览器。关闭对应终端即可停止预览。也可以在项目根目录运行以下命令，再访问终端打印的网址。
-
-```powershell
-node serve.cjs
+```sh
+git lfs install
+git clone https://github.com/chocolt18k6/MikiHome.git
+cd MikiHome
+git lfs pull
+npm start
 ```
 
-默认地址为 [http://127.0.0.1:4174/demo-apartment/](http://127.0.0.1:4174/demo-apartment/)。端口被占用时会分配空闲端口。无需安装 npm 包。
+浏览器版无需安装 npm 依赖。用 `npm run walk` 启动漫游，`npm test` 运行离线检查。构建桌面版前请先阅读[开发指南](docs/DEVELOPMENT.md)。
 
-也可以直接用桌面 Chrome 或 Edge 打开 [index.html](index.html)，在提示时选择项目内的 `assets/miki` 文件夹。浏览器的本地文件访问限制要求手动选取目录，页面在本机读取需要的文件。
+</details>
 
-## 操作
+[画质与帧率](docs/PERFORMANCE.md) · [0.2.6 性能实测](docs/PERFORMANCE-0.2.6.md) · [户型图](docs/images/floor-plan.png) · [像素头像](docs/ICON.md) · [动作复查](docs/MOTION-REVIEW.md) · [内容展望](docs/CONTENT-OUTLOOK.md)
 
-| 操作 | 输入 |
-| --- | --- |
-| 沿镜头方向行走 | WASD 或方向键，按住 Shift 加快 |
-| 行走中掉头 | 行走中直接换按反方向键，如从 S 换到 W |
-| 坐下 | 靠近座位，出现家具名称后按 E、点击家具或点「坐下」 |
-| 躺下 | 在主卧床沿或窗边榻上坐稳后，按 Q 或点「躺下」 |
-| 开始游戏 | 在游戏椅上坐稳后，按 Q 或点「开始游戏」 |
-| 跳跃 | 游戏中按空格、Q 或点「跳跃」 |
-| 结束游戏 | 按 E 回到游戏椅上的坐姿，再按 E 起身 |
-| 从床上坐起 | 躺下后按 E、Q、点击床或点「坐起」 |
-| 取消坐下 | 对齐座位时再次按 E、点「取消坐下」或手动移动 |
-| 起身 | 坐稳后按 E、点击当前家具或点「起身」。坐着或躺着时用移动键或摇杆也会起身 |
-| 环视与缩放 | 鼠标拖动、滚轮 |
-| 触屏操作 | 左下摇杆移动，在其余区域拖动环视 |
-| 暂停或恢复时间 | P 或点击左上角时间旁的暂停、播放图标 |
-| 设置时刻 | 点击左上角的时间，拖动滑块或选择清晨、正午、黄昏、夜晚 |
-| 一天时长 | 在时间面板下方选择 12、30 或 60 分钟 |
-| 户型图与快速前往 | M 或右上地图按钮，点房间名跳转 |
-| 第一、第三人称切换 | V 或相机按钮 |
-| 选择镜头遇到遮挡时的处理方式 | C 快速切换，或点击相机旁的小箭头选择 |
-| 回到客厅并重置镜头 | R |
-| 全屏、隐藏界面 | F、H |
+## 版权与许可
 
-公寓从 17:50 开始，默认现实中 12 分钟走完一天。选择 12、30 或 60 分钟时，公寓里每过一小时分别需要现实中的 30 秒、75 秒或 150 秒。切换时保留当前时刻和暂停状态。浏览器允许本地存储时会记住选择。暂停只会固定公寓时间，走动、环视、坐卧和小游戏都能继续。调节时刻、切换房间和按 R 复位都会保留当前的暂停状态。点击画面或按 Esc 收起时间面板。
-
-太阳沿模拟的夏季轨迹移动，白天的窗框和人物投影随日照方向变化。傍晚全屋的灯逐渐亮起，天黑后全部开启，清晨再逐渐熄灭。电脑和设备指示灯独立工作。窗外的楼群、东京塔和天空跟随同一时钟。时间与月相是演示效果，不读取系统时间或实时天文数据。
-
-夜间，正面和侧面落地窗分别映出灯具、家具和角色。反射有意调弱，透过玻璃仍能清楚看到夜景。东京塔参照[官网夏冬点灯实拍](https://en.tokyotower.co.jp/lightup/img/img_002.jpg)中的夏季效果绘制。塔脚内侧的暖光透过钢架，主展望台保留暗色窗带，两座展望台之间的银白色灯光较亮，天线上的光向塔尖逐渐减弱。模拟日落后点亮，午夜关闭塔身泛光，保留航空障碍灯。未模拟节假日或特定日期的灯光秀。参考[东京塔官方照明介绍](https://www.tokyotower.co.jp/lightup/)与[塔身涂装及熄灯说明](https://www.tokyotower.co.jp/plan/towerpedia/)。
-
-相机旁的下拉菜单提供两种遮挡模式。按 C 可直接切换，浏览器允许本地存储时会记住选择。按 V 或点击相机图标仍可手动切换视角。
-
-- **墙壁半透明**为默认模式。镜头保留原有距离和俯仰角，遮挡角色的墙面、门框和家具会局部变淡。接近地板或天花板时才缩短距离。
-- **自动切换第一人称**保留墙壁和家具的实体外观。镜头遇到障碍会先拉近，空间不足时切入第一人称，视线重新开阔后回到第三人称。
-
-场景按米建模，角色依靠圆形碰撞体避开墙体和主要家具。靠近家具时右下方会出现操作按钮。坐稳或躺好后可拖动环视，R 可随时复位。
-
-## 家具互动
-
-![餐椅、游戏椅、马桶盖、主卧床沿和窗边榻](docs/images/seating.jpg)
-
-按 M 选择房间可以快速体验。
-
-- **餐厅**的圆桌旁放了两把相对的椅子。可以从过道靠近，按 E 或点选椅子。角色从侧面落座，再把双腿转向桌下。
-- **游戏房**门边的矮柜宽约 59 厘米，有三层抽屉，柜面摆着三盆迷你绿植。电脑右上方的木框展示板宽约 62 厘米，白边色块拍立得和便利贴错落贴在板上。桌下左右两组格子分别收纳家用游戏机、手柄、掌机和游戏盒。坐下后角色会把双手放到键鼠上。按 Q 进入自制的像素小游戏《Night Relay》，控制小狐狸跳过晶体。按 V 可以在屏幕近景和角色视角间切换。碰到障碍后按 Q 再来一局，最佳分数保留至页面刷新。
-- **窗边榻**和电脑在同一间房。按 E 后，角色先坐在榻沿，用手撑住坐垫，转身把双腿收上榻。她会侧靠左边的抱枕，双手搭在膝上看向窗外。按 Q 可以从侧坐直接躺下，按 E 恢复侧坐，再按 E 放下双腿起身。榻下的抽屉与电脑桌的抽屉同为深靛色。靠枕沿左侧墙摆放，毯子从另一端垂落到浅米色小地毯上。窗下的靠背连书格高 69 厘米，约高出坐垫 25 厘米。右端的泰迪熊垂着一只脚，长耳朵、大尾巴的紫色玩偶斜靠在它旁边。
-- **主卧**的双人床两侧均可坐卧。坐在床沿后按 Q，角色会用手撑住床面，收腿转向床头，逐渐躺平并闭眼。当前保留已有服装和鞋子。按 E 坐起，再按 E 站起来。
-- **厕所**可坐在合上的马桶盖上，进入交互后镜头自动调整到正前方。
-- **客厅**从默认位置按住 D 走向沙发，靠近餐厅一侧的坐垫时松开并按 E。
-
-[apartment.js](src/apartment/apartment.js) 中的每个座位都记录了坐面高度、进出方向、站立点和推荐视角。[walk.js](src/activities/walk.js) 检查距离和路径，椅背挡路时会尝试从旁边绕行。落座、转腿和起身时，[gait.js](src/character/animation/gait.js) 按当前坐面计算髋部、双脚和手腕的位置。主卧和窗边榻分别按各自的枕头位置对齐躺姿。[arcade.js](src/activities/arcade.js) 负责小游戏和显示器的像素画面，离线可用。
-
-## 沙发交互
-
-![沙发坐姿](docs/images/sofa.jpg)
-
-[walk.js](src/activities/walk.js) 仅在角色位于沙发正面、距空位前缘中心不超过 0.95 米且横向偏差不超过 0.68 米时接受落座指令。角色走到坐垫前，先挪一步调整和坐垫的距离，接着迈开、收脚，屈膝落座。起身时重心前移，双脚依次迈回自然站姿。[gait.js](src/character/animation/gait.js) 用两段式逆运动学求解双臂和双腿，坐稳后保留眨眼、呼吸和轻微头部活动。
-
-落座时一脚稍微后收。[miki.js](src/character/miki.js) 直接读取 GLB 中比心动作第 56 帧的左膝弯曲角度，以此作为约 73° 的参考。保留展台里的 Patella、KneeRoll 和 DeepFlex 修形。坐姿超过参考角度后，多出的弯曲量分别分布在髌骨前缘和膝窝周围，可见表面和阴影共用同一组顶点位置。膝窝保留一道浅斜褶。沿小腿骨的方向，用平滑曲线连接膝窝下缘和小腿肚，按曲线斜率修正光照，让弯腿时的轮廓和明暗一起过渡。
-
-![比心第 56 帧与两版坐姿的左膝对照](docs/images/knee-comparison.jpg)
-
-对照图使用公寓加载的同一套 LOD2 模型。上排是侧面，下排是斜后方。镜头根据左膝弯曲平面对齐，为看清轮廓单独展示这一条腿。
-
-## 裙摆与飘带
-
-漫游与日常陪伴的经典裙装使用同一套双层裙布料模拟。行走和转身时裙边与长飘带稍微滞后，停步后收住。腰带下沿和裙片顶边共用接缝。坐下和收腿时使用站立时的裁片长度，前摆在髋部堆褶，后摆顺着坐面折回。躺下时，靠垫一侧的褶子受压变浅，另一侧随重力下垂。人物、窗玻璃反射和阴影共用每帧的模拟结果。[裙摆与餐椅侧面对比](docs/images/companion-drape.jpg) · [重播方法](COMPANION.md#裙摆与飘带)
-
-打包两个入口时保留 [cloth-pattern.js](src/character/cloth/cloth-pattern.js) 的裙片、褶纹与绑定、[cloth-form.js](src/character/cloth/cloth-form.js) 的姿态和接触面、[cloth.js](src/character/cloth/cloth.js) 的运动求解，以及 [cloth-textile.js](src/character/cloth/cloth-textile.js) 的织纹、卷边与着色。裙片替换和模型绑定只在内存中进行。运行时无需下载额外的纹理。根目录下执行 `node checks/cloth.cjs` 可单独检查。
-
-## 户型和动线
-
-空间关系参考三井的[小石川 Park Tower カ2 型 2LDK](https://www.mitsui-chintai.co.jp/resident/original/koishikawa-pt/roomplan_ka2.html)。参考户型的居室沿采光面排列，厕所、洗面室和浴室分开。示范公寓保留转角落地窗、开放式岛台和原来的外墙范围，房间尺寸、朝向和门位按角色通行与跟拍需要重新设计。
-
-- 从玄关经过鞋柜进入走廊，可分别去主卧、游戏房或客餐厅。走廊旁的厕所有单独的门。
-- 洗面更衣室内有洗手台、洗衣机与毛巾架。经过第二道移门进入防水湿区，可见浴缸、淋浴和地漏。
-- 靠近房门时移门自动滑开。用 M 可前往 12 个地点。浴室和厕所也默认使用第三人称。
-
-## 步态与转身
-
-保留原 B 版步态，骨盆左右移动范围约 7 厘米，肩、肘、腕依次跟随。行走时按住 S，再直接换按 W，可以看到连续掉头。方向改变时，步行周期继续推进，人物根据承重脚选择转向，在弧线中段缩短步幅，迈向新方向后恢复原步幅。脚掌落地后保持支点，摆动脚从另一只鞋外侧绕过。转向节奏参考 [华盛顿州立大学的走台转身图解](https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2051/2021/07/em4339.Fashion-Modeling.pdf#page=4)和[步行中的转向策略研究](https://journals.physiology.org/doi/10.1152/jn.1999.81.6.2914)。
-
-在初始客厅视角轻点 W，等站稳后轻点 S，可以来回测试原地掉头。头部先看向新方向，肩膀带动上身，重心移到支撑脚。转向侧的脚向外迈开，另一脚跟着收回。大角度转身时支撑脚微微提跟，前脚掌保持接触点。180° 转身约需 0.78 秒。头、躯干与脚的先后顺序参考[站立转身时的全身协调研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC10719272/)。
-
-行走中掉头会预先检查墙壁和家具，必要时尝试另一侧或收紧弧线。空间不足时改用原地转身。
-
-[gait.js](src/character/animation/gait.js) 在内存中复制原版的待机和行走骨骼矩阵，再为这套骨架和鞋子重算动作。每步约 47.5 厘米，普通步速约为每秒 0.86 米。双脚沿中线两侧落地，摆动腿经过支撑腿时稍向外绕开。每一步分为脚跟接触、屈膝缓冲、身体经过支撑脚和前掌蹬离几个阶段。鞋底支点随鞋型向前移动，双腿用两段式逆运动学解算。脚部处理参考 [LearnMMD 的步行教程](https://learnmmd.com/EasyWalk/index.html)。
-
-重心移向承重侧时，髋部轻微倾斜，胸廓和肩膀反向转动。上臂带动前臂，肘和腕稍后跟上，右臂给挎包留出空间。动作节奏参考 [Maya 女性步行循环拆解](https://iwanttobeananimator.wordpress.com/2017/01/29/tutorial-2/)、[Allure 的走台访谈](https://www.allure.com/story/naomi-campbell-runway-walk)及[步行时胸廓和骨盆协调的研究](https://pubmed.ncbi.nlm.nih.gov/17669652/)。以角色自身为参照，连续行走的 120 帧样本中，头部前后位移范围从原动画的 30.4 毫米降到 3.5 毫米，上下起伏从 33.9 毫米降到 13.4 毫米。
-
-参考 [Unreal Engine 的 Lyra 移动动画示例](https://dev.epicgames.com/documentation/unreal-engine/animation-in-lyra-sample-game-in-unreal-engine)中按移动距离匹配动画的做法，[miki.js](src/character/miki.js) 用角色实际走过的距离推进步行周期。起步时先稳住右脚，左脚迈出。转向时放慢脚步，头部稍早转向。停下时先落下摆动脚，再收回另一只脚。收步途中再次移动会接续上一个步态。行走中的小幅转弯采用连续转向。
-
-## 景观
-
-取景点设在汐留一带，位于东京塔以东 1,260 米、以北 245 米，海拔约 142 米。正面窗朝向方位角 256°。东京塔距视点约 1.28 公里。楼群保留主要建筑的相对位置和大致高度，楼体轮廓、街道、树木和远山经过简化。施工变化及个别楼顶的遮挡可能与现场不同。
-
-[buildings.js](src/environment/buildings.js) 和 [district.js](src/environment/district.js) 存放简化后的建筑、道路与土地利用数据。以东京塔为原点，将地心坐标换算成局部东西、南北和高程坐标。4,940 处建筑中，近景的 68 处保留了 LOD2 模型的屋顶退台和立面转折。其余主要使用带朝向的轮廓和高度，另对部分地标、车站和跨线建筑做了造型调整。街景中的窗户、店面、空调机、树木、站棚和车流由程序补绘，并按时段和天气改变照明。
-
-[city-detail.js](src/environment/city-detail.js) 将街区边界绘到本地地图上。[transit.js](src/environment/transit.js) 简化了东海道新干线、新桥至滨松町之间的铁路和汐留一带的百合鸥线，并对部分曲线和桥面做了调整。可见的银绿色通勤列车在两条轨道上错开行驶，模拟时间 00:48 至 05:00 停运。车次、车型、轨道高差和站台细节均为近似表现，没有接入实时运行数据。
-
-[skyline.js](src/rendering/skyline.js) 会根据太阳方向和能见度调整云层、楼影和空气透视。晴朗时，东京塔左侧的远山间偶尔能辨认出富士山。山峰方位与视高度由[国土地理院的山岳坐标](https://web1.gsi.go.jp/common/000258644.pdf#page=3)和[东京塔位置](https://geonames.nga.mil/geon-ags/rest/services/RESEARCH/GIS_OUTPUT/MapServer/0/11423073/htmlPopup?f=html)估算，山脊轮廓经过简化。
-
-两种入口共用这些本地资源，窗景无需联网。独立打包时请保留数据文件和以下来源说明。
-
-- 3D都市モデル（Project PLATEAU）東京都 港区・千代田区・中央区（2025年度、国土交通省配信）を加工して作成。[数据服务](https://docs.plateauview.mlit.go.jp/datasets/3d-tiles/) · [数据目录](https://api.plateauview.mlit.go.jp/datacatalog/plateau-datasets) · [使用说明](https://www.mlit.go.jp/plateau/faq/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- 国土数値情報（鉄道データ、2024年、国土交通省）を加工して作成。[铁路资料 N02](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- 地标参照 [东京塔](https://www.tokyotower.co.jp/access/)、[麻布台之丘](https://www.mori.co.jp/en/press/release/construction_of_azabudai_hills/)、[虎之门之丘站塔](https://www.mori.co.jp/en/projects/toranomonhills/station-tower/)和[六本木之丘](https://www.mori.co.jp/en/projects/roppongihills/)。
-
-## 独立项目与资源
-
-程序从 [assets/miki](assets/miki/) 读取模型、角色脚本和着色器。编辑用的 [Blender 工程](art/miki/Miki.blend)、高清与标准 GLB、绑定、动作和原始贴图在 [art/miki](art/miki/)。开发与打包均无需访问上级目录。详见 [资源与构建](docs/DEVELOPMENT.md) 和 [素材与来源](NOTICE.md#素材与来源)。
-
-[apartment.js](src/apartment/apartment.js) 定义房间和家具，[game-room.js](src/apartment/game-room.js) 生成游戏房收纳、摆件和织物，[minato.js](src/environment/minato.js) 构建窗外三维景观。[daylight.js](src/environment/daylight.js) 提供独立时钟、太阳方向和室内灯光预计算。[geometry.js](src/core/geometry.js)、[light.js](src/rendering/light.js)、[renderer.js](src/rendering/renderer.js) 负责几何、材质和绘制。[walk.js](src/activities/walk.js) 提供相机、移动和碰撞逻辑，[app.js](app.js) 绑定输入与界面。
-
-在项目根目录执行 `node checks/verify.cjs`，可验证预设地点、连续行走路线、相机避墙、关节衔接、肩胯协调、摆臂与鞋底接触、起步转向及收步中断、原地转身的换脚及前掌支点、行进中掉头、家具交互范围、所有座位的落座与起身、倚窗和躺下的姿态、小游戏的跳跃与退出、地标顺序、建筑和道路几何、窗景可见范围和双向列车轨迹，并按本地 SHA-256 清单检查 11 项运行资源。
+本项目是以 *VirtuaReal* 旗下角色「弥希Miki」为原型创作的非官方同人作品。原创代码及其编译形式仅限非商业使用、修改和再分发，具体条件见 [MikiHome 非商业代码许可证](LICENSE-MikiHome.md)。角色、模型、贴图等素材不属于代码许可范围。请一并阅读[版权声明与素材来源](NOTICE.md)。

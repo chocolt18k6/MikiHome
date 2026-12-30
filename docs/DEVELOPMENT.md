@@ -12,7 +12,7 @@
 2. 执行 `npm run test:assets` 校验运行模型和编辑素材。三档 GLB 应有内嵌贴图与缓冲区、相同的动画名称，以及与 art/miki/motion/rig.json 一致的关节层级。高清版与两档简化版的节点顺序不同，请按名称匹配。使用 `npm start` 从 4175 端口进入 MikiHome，或 `npm run walk` 从 4174 端口进入漫游。关闭启动器可停止服务。
 3. 使用 `npm test` 跑全部离线检查。开发中可用 `node tools/test.cjs project home-state` 等命令只跑相关组。测试使用隔离的内存存档。
 4. 需要桌面构建或截图时执行 `npm ci`。项目没有运行时 npm 依赖。手册插图在 docs/images/。原工作区根目录的历史录像、截图和本地索引不放进版本库。
-5. 代码合并前检查 `git status` 和 `git diff --check`。在自己的分支上分开提交内容、模拟逻辑和画面变动，便于定位回归。仓库为本地仓库，没有预设远程地址。
+5. 代码合并前检查 `git status` 和 `git diff --check`。在自己的分支上分开提交内容、模拟逻辑和画面变动，便于定位回归。提交前请确认模型由 Git LFS 管理，打包产物、个人存档与本机日志没有进入提交。
 
 ## 入口和边界
 
